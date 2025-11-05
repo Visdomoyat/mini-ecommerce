@@ -16,6 +16,7 @@ $result = $conn->query("SELECT * FROM products ORDER BY id DESC");
     <table border="1" cellpadding="8">
         <tr>
             <th>ID</th>
+            <th>Image</th>
             <th>Name</th>
             <th>Price ($)</th>
             <th>Description</th>
@@ -24,6 +25,13 @@ $result = $conn->query("SELECT * FROM products ORDER BY id DESC");
         <?php while ($row = $result->fetch_assoc()): ?>
             <tr>
                 <td><?= $row['id'] ?> </td>
+                <td>
+                    <?php if (!empty($row['image'])): ?>
+                        <img src="../uploads/<?=htmlspecialchars($row['image']) ?>" width="50" height="50">
+                    <?php else: ?>
+                        No image 
+                    <?php endif; ?>
+                </td>
                 <td><?= htmlspecialchars($row['name']) ?></td>
                 <td><?= htmlspecialchars($row['price']) ?></td>
                 <td><?= htmlspecialchars($row['description'])?></td>
