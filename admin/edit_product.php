@@ -19,9 +19,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $allowedTypes = ['jpg', 'jpeg', 'png', 'gif'];
 
         if (in_array($fileType, $allowedTypes)) {
-            move_uploaded_file($_FILES['image']['tmp_name'], $targetFile)
+            if (move_uploaded_file($_FILES['image']['tmp_name'], $targetFile)){
+                echo "Image updated successfully .<br>";
+            }
         }
     }
+
 
     $stmt = $conn->prepare("UPDATE products SET name=?, description=?, price=? WHERE id=?");
     $stmt->bind_param("ssdi", $name, $description, $price, $id);
@@ -36,11 +39,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
     <title>Edit Product</title>
 </head>
 <body>
     <h1>Edit Product</h1>
-    <form method="POST">
+    <form method="POST" enctype="multipart/form-data">
         <label for="image">Image</label><br>
         <?php if($product['image']): ?>
             <img src="../uploads/<?= htmlspecialchars($product['image']) ?>" width="100"><br>
@@ -51,7 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <input type="text" name="name" value="<?= htmlspecialchars($product['name'])?>" required><br><br>
 
         <label for="text">Description:</label><br>
-        <textarea name="description" required><?= htmlspecialchars($prodcut['description']) ?></textarea><br><br>
+        <textarea name="description" required><?= htmlspecialchars($product['description']) ?></textarea><br><br>
 
         <label for="number">Price:</label><br>
         <input type="number" name="price" step="0.01" value="<?= htmlspecialchars($product['price'])?>" required><br><br>

@@ -11,19 +11,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $targetDir = '../uploads/';
         $imageName = time() . '_' . basename($_FILES['image']['name']);
         $targetFile = $targetDir . $imageName;
-        $fileType = strtolower(pathinfo($targetFile, PATHINFO_EXTENSION));
-
-        $allowedTypes = ['jpg', 'jpeg', 'png', 'gif'];
-
-        if(in_array($fileType, $allowedTypes)) {
-            move_uploaded_file($_FILES['image']['tmp_name'], $targetFile);
+        if (move_uploaded_file($_FILES['image']['tmp_name'], $targetFile)) {
+            echo "Image uploaded successfully.<br>";
         } else {
-            die('Invalid file type. Only JPG, PNG, and GIF allowed.');
+            echo "Error uploading image.<br>";
         }
     }
 
-    $stmt = $conn->prepare("INSERT INTO products (name, description, price) VALUES (?, ?, ?)");
-    $stmt->bind_param("ssd", $name, $description, $price, $imageName);
+    $stmt = $conn->prepare("INSERT INTO products (name, description, price, image) VALUES (?, ?, ?, ?)");
+    $stmt->bind_param("ssds", $name, $description, $price, $imageName);
     $stmt->execute();
 
     header('Location: index.php');
@@ -36,11 +32,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
     <title>Add Product</title>
 </head>
 <body>
     <h1>Add New Product</h1>
-    <form method="POST">
+    <form method="POST" action="add_product.php" enctype="multipart/form-data">
      <label for="text">Name:</label><br>
      <input type="text" name="name" required><br><br>
      

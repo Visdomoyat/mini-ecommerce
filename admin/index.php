@@ -8,11 +8,15 @@ $result = $conn->query("SELECT * FROM products ORDER BY id DESC");
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
     <title>Admin - Products</title>
 </head>
 <body>
-    <h1>Admin - Products</h1>
-    <a href="add_product.php">+ Add New Product</a>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h1>MyShop Admin Product</h1>
+    <a href="add_product.php"> Add New Product</a>
+    </div>
+ 
     <table border="1" cellpadding="8">
         <tr>
             <th>ID</th>
