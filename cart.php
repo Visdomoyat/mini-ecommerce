@@ -3,8 +3,9 @@ session_start();
 
 include 'includes/db.php';
 
+
 $product_id = (int)($_POST['product_id'] ?? 0);
-$quantity = (int)($_POST['quantity'] ?? 0);
+$quantity = (int)($_POST['quantity'] ?? 1);
 
 if($product_id <= 0) {
     header('Location: index.php');
@@ -25,7 +26,7 @@ if (!isset($_SESSION['cart'])) {
     $_SESSION['cart'] = [];
 }
 
-if (!isset($_SESSION['cart'][$product_id])) {
+if (isset($_SESSION['cart'][$product_id])) {
     $_SESSION['cart'][$product_id]['quantity'] += $quantity;
 } else {
     $_SESSION['cart'][$product_id] = [
@@ -35,7 +36,7 @@ if (!isset($_SESSION['cart'][$product_id])) {
         'quantity' => $quantity
     ];
 }
-
+session_write_close();
 header('Location: view_cart.php');
 exit;
 ?>
